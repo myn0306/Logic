@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>昇華と成長のフレームワーク</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 25%, #0ea5e9 50%, #06b6d4 75%, #0891b2 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #1e293b;
+            height: 100%;
+            min-height: 100%;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 50%, #0ea5e9 100%);
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%, rgba(255, 255, 255, 0.1) 100%);
+            pointer-events: none;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0 0 1rem 0;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.2);
+            border-left: 4px solid transparent;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), 
+                              linear-gradient(135deg, #3b82f6, #1e40af, #0ea5e9);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            position: relative;
+        }
+
+        .section h2 {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.8rem;
+            margin: 0 0 1.5rem 0;
+            font-weight: 600;
+        }
+
+        .section h3 {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.3rem;
+            margin: 1.5rem 0 1rem 0;
+            font-weight: 600;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .step-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 249, 255, 0.8) 100%);
+            backdrop-filter: blur(15px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.25);
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            position: relative;
+        }
+
+        .step-number::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #3b82f6, #1e40af, #0ea5e9);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-purpose {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .method-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .method-list li {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 10px;
+            border-left: 3px solid transparent;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), 
+                              linear-gradient(135deg, #3b82f6, #0ea5e9);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 10px rgba(59, 130, 246, 0.1);
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .advantage-item {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(240, 249, 255, 0.6) 100%);
+            backdrop-filter: blur(15px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .advantage-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .advantage-title {
+            font-weight: 600;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .advantage-desc {
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .team-section {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-left: 4px solid transparent;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                              linear-gradient(135deg, #0ea5e9, #06b6d4, #0891b2);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(245, 87, 108, 0.2);
+        }
+
+        .team-card h4 {
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0 0 1rem 0;
+            font-size: 1.1rem;
+        }
+
+        .team-card ul {
+            margin: 0;
+            padding-left: 1.2rem;
+        }
+
+        .team-card li {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(254, 243, 199, 0.8) 100%);
+            backdrop-filter: blur(15px);
+            border: 2px solid transparent;
+            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(254, 243, 199, 0.8)), 
+                              linear-gradient(135deg, #0ea5e9, #06b6d4);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 8px 25px rgba(240, 147, 251, 0.2);
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-weight: 500;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>昇華と成長のフレームワーク</h1>
+            <p class="subtitle">感情的な「モヤモヤ」を、AIとの対話を通じて言語化・分析し、具体的なアクションに変換することで、個人の成長につなげる体系的アプローチ</p>
+        </header>
+
+        <section class="section">
+            <h2>基本思想</h2>
+            <div class="highlight-box">
+                <p>日常で感じる違和感や「モヤモヤ」を成長の起点として捉え、AIとの対話を通じて客観的な分析と具体的な行動変容につなげる</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>プロセスの4ステップ</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-title">状況の客観化</div>
+                    <div class="step-purpose">目的: モヤモヤが生じた場面を客観的に再現する</div>
+                    <ul class="method-list">
+                        <li>最優先: 議事録や録画などの一次情報をAIに提供</li>
+                        <li>代替案: 自分の言葉で状況を説明（5W1Hを意識）</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-title">感情と仮説の投入</div>
+                    <div class="step-purpose">目的: 主観的な反応を可視化する</div>
+                    <ul class="method-list">
+                        <li>自分が感じた感情を率直に表現</li>
+                        <li>「なぜモヤモヤしたのか」自分なりの仮説を言語化してAIに投げる</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-title">AIとの壁打ち（対話的深掘り）</div>
+                    <div class="step-purpose">目的: モヤモヤの本質を理解する</div>
+                    <ul class="method-list">
+                        <li>AIに質問を投げかけてもらう</li>
+                        <li>複数の視点から分析してもらう</li>
+                        <li>感情の裏にある価値観や期待値のズレを明確にする</li>
+                        <li>納得できるまで対話を繰り返す</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-title">アクション化</div>
+                    <div class="step-purpose">目的: 理解を実践につなげる</div>
+                    <ul class="method-list">
+                        <li>モヤモヤの要因に対する具体的な対策を考案</li>
+                        <li>実行可能なタスクとして書き出す</li>
+                        <li>（理想的には）期限や成果指標も設定</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>このフレームワークの優れている点</h2>
+            <div class="advantages-grid">
+                <div class="advantage-item">
+                    <div class="advantage-title">感情を起点にする</div>
+                    <div class="advantage-desc">「何となく違和感」という曖昧な感覚を無視せず、成長の糸口とする</div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-title">客観と主観を分離</div>
+                    <div class="advantage-desc">事実（状況）と感情（反応）を分けることで、冷静な分析が可能になる</div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-title">言語化の強制</div>
+                    <div class="advantage-desc">AIに説明する過程で、自然と思考が整理される</div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-title">対話による多角的分析</div>
+                    <div class="advantage-desc">一人で考えるより深く、多様な視点が得られる</div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-title">必ずアクションまで落とす</div>
+                    <div class="advantage-desc">「理解して終わり」ではなく、行動変容につなげる</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section team-section">
+            <h2>チームでの活用提案</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <h4>個人ワーク</h4>
+                    <ul>
+                        <li>各自が日常的にこのフレームワークを実践</li>
+                        <li>週次で「今週のモヤモヤと学び」を簡単に振り返る</li>
+                    </ul>
+                </div>
+                <div class="team-card">
+                    <h4>チーム共有（任意）</h4>
+                    <ul>
+                        <li>共有したい気づきがあれば、チームミーティングで発表</li>
+                        <li>「こんなモヤモヤから、こんな対策を考えた」という形式</li>
+                    </ul>
+                </div>
+                <div class="team-card">
+                    <h4>心理的安全性の確保</h4>
+                    <ul>
+                        <li>モヤモヤを持つこと自体がポジティブな成長姿勢であることを共通認識に</li>
+                        <li>共有は強制せず、学びのシェアとして位置づける</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'992feb70f420eb79',t:'MTc2MTIwODcyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
